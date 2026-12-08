@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/material.dart' show TextField;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prog_trainer/data/content_repository.dart';
 import 'package:prog_trainer/data/progress_store.dart';
