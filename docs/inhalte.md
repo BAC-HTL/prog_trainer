@@ -120,5 +120,8 @@ abgeschlossen sind. Wer sie besteht, bekommt ein PDF-Zertifikat.
 
 ## Nach jeder Änderung
 
-`flutter test` ausführen. Es prüft, ob alle Dateien existieren, gültig sind
-und in `pubspec.yaml` eingetragen sind.
+1. `python3 tool/build_search_index.py` ausführen. Das aktualisiert den
+   Suchindex (`assets/content/search_index.json`). Die CI bricht ab, wenn er
+   veraltet ist.
+2. `flutter test` ausführen. Es prüft, ob alle Dateien existieren, gültig sind
+   und in `pubspec.yaml` eingetragen sind.

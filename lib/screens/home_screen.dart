@@ -5,6 +5,7 @@ import '../data/progress_store.dart';
 import '../models/curriculum.dart';
 import '../widgets/track_icon.dart';
 import 'chapter_screen.dart';
+import 'search_screen.dart';
 
 /// Tab "Lernen": Lehrplan der HTL für Informatik (1.–5. Jahrgang) plus
 /// Junior/Senior/Expert – nach Stufe, Fach und Thema filterbar.
@@ -167,6 +168,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: theme.textTheme.titleLarge),
           ),
         ]),
+        const SizedBox(height: 12),
+        // Themensuche – um gezielt etwas zu lernen
+        Card(
+          margin: EdgeInsets.zero,
+          shape: const StadiumBorder(),
+          color: theme.colorScheme.surfaceContainerHigh,
+          child: ListTile(
+            shape: const StadiumBorder(),
+            leading: const Icon(Icons.search),
+            title: Text('Thema suchen, z. B. Subnetting',
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
+            ),
+          ),
+        ),
         const SizedBox(height: 12),
         // Stufen
         SizedBox(

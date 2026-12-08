@@ -6,6 +6,7 @@ import '../game/mission.dart';
 import '../models/challenge.dart';
 import '../models/content.dart';
 import '../models/curriculum.dart';
+import '../models/search.dart';
 
 /// Lädt alle Lerninhalte aus den JSON-Dateien in `assets/content/`.
 class ContentRepository {
@@ -29,6 +30,14 @@ class ContentRepository {
 
   Future<Curriculum> loadCurriculum() async =>
       Curriculum.fromJson(await _json('curriculum.json'));
+
+  List<SearchEntry>? _searchIndex;
+
+  /// Suchindex aller Lektionen (einmal geladen, dann im Speicher).
+  Future<List<SearchEntry>> loadSearchIndex() async =>
+      _searchIndex ??= ((await _json('search_index.json'))['lessons'] as List)
+          .map((e) => SearchEntry.fromJson(e as Map<String, dynamic>))
+          .toList();
 
   Future<Lesson> loadLesson(String path) async =>
       Lesson.fromJson(await _json(path));

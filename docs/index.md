@@ -21,6 +21,7 @@ Wie man sie installiert, steht unter [Installation](installation.md).
 - **Lehrplan der HTL für Informatik.** Die Inhalte sind nach Jahrgang (1.–5.) und Fach gegliedert: Programmieren (POS), Datenbanken (DBI), Netzwerke (NVS), Technische Informatik (TINF) und Projektentwicklung (SYP). Danach folgen die Stufen **Junior, Senior und Expert**. [Zum Lehrplan](lehrplan.md)
 - **Nicht nur Programmieren.** Es gibt auch Module zu Netzwerken, Datenbanken, Hardware, Web, Logik, UML und Office.
 - **Themenfilter.** Du kannst nach Stufe, Fach und Thema filtern.
+- **Themensuche.** Über die Lupe findest du jedes Thema in allen Jahrgängen und Fächern, z. B. „Subnetting“ oder „SQL Join“, und springst direkt zur Lektion.
 - **Python und C#.** Programmier-Module gibt es in beiden Sprachen. Beide laufen direkt am Handy, ohne Anmeldung.
 - **Lektionen.** Jede Lektion hat Erklärungen, Beispiele und ein Quiz mit sofortigem Feedback.
 - **Abschlussprüfung pro Modul.** Ab 70 % ist sie bestanden, und es gibt ein **PDF-Zertifikat** mit deinem Namen.
