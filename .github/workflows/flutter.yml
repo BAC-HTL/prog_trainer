@@ -20,6 +20,8 @@ jobs:
       - run: python3 tool/verify_challenges.py python
       - run: python3 tool/verify_challenges.py csharp
       - run: python3 tool/verify_missions.py
+      - name: Suchindex aktuell?
+        run: python3 tool/build_search_index.py --check
 
   csharp-runtime:
     name: C#-Laufzeit (WebAssembly) im Browser testen

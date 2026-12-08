@@ -6,6 +6,7 @@ import 'achievements_screen.dart';
 import 'challenges_screen.dart';
 import 'game_screen.dart';
 import 'home_screen.dart';
+import 'search_screen.dart';
 import 'settings_screen.dart';
 
 /// Hauptgerüst mit unterer Navigation: Lernen, Herausforderungen, Erfolge.
@@ -31,6 +32,13 @@ class _RootScreenState extends State<RootScreen> {
       appBar: AppBar(
         title: Text(_titles[_tab]),
         actions: [
+          IconButton(
+            tooltip: 'Thema suchen',
+            icon: const Icon(Icons.search),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
+            ),
+          ),
           IconButton(
             tooltip: 'Einstellungen',
             icon: const Icon(Icons.settings),

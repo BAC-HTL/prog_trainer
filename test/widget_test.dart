@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/material.dart' show TextField;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prog_trainer/data/content_repository.dart';
 import 'package:prog_trainer/data/progress_store.dart';
@@ -8,6 +9,7 @@ import 'package:prog_trainer/main.dart';
 import 'package:prog_trainer/models/challenge.dart';
 import 'package:prog_trainer/models/content.dart';
 import 'package:prog_trainer/models/curriculum.dart';
+import 'package:prog_trainer/models/search.dart';
 import 'package:prog_trainer/runner/code_runner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -81,6 +83,25 @@ class FakeRepository extends ContentRepository {
 
   @override
   Future<Curriculum> loadCurriculum() async => _curriculum;
+
+  @override
+  Future<List<SearchEntry>> loadSearchIndex() async => const [
+        SearchEntry(
+          path: 'l1.json',
+          moduleId: 'pos-j1-erste-schritte',
+          language: 'python',
+          title: 'Testlektion',
+          summary: 'Kurz',
+          text: 'variablen print ausgabe',
+        ),
+        SearchEntry(
+          path: 'n1.json',
+          moduleId: 'nvs-j2-grundlagen',
+          title: 'Subnetting',
+          summary: 'Netze aufteilen',
+          text: 'subnetzmaske cidr',
+        ),
+      ];
 
   @override
   Future<Lesson> loadLesson(String path) async => const Lesson(
@@ -289,5 +310,26 @@ void main() {
     await tester.tap(find.text('C#'));
     await tester.pumpAndSettle();
     expect(progress.language, 'csharp');
+  });
+
+  testWidgets('Themensuche findet Lektionen und öffnet sie', (tester) async {
+    await pumpApp(tester);
+
+    await tester.tap(find.text('Thema suchen, z. B. Subnetting'));
+    await tester.pumpAndSettle();
+    // Ohne Eingabe: Themen als Vorschläge
+    expect(find.text('Netzwerke'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'subnetz');
+    await tester.pumpAndSettle();
+    expect(find.text('Lektionen (1)'), findsOneWidget);
+    expect(find.text('Subnetting'), findsWidgets);
+
+    // Umlaute/Groß-Kleinschreibung egal, mehrere Wörter grenzen ein
+    await tester.enterText(find.byType(TextField), 'AUSGABE variablen');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Testlektion'));
+    await tester.pumpAndSettle();
+    expect(find.text('Erklärung'), findsOneWidget);
   });
 }
